@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Kontak | SMKN 11 Bandung</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
+        integrity="sha512-1sCRPdkRXhBV2PBLUdRb4tMg1w2YPf37qatUFeS7zlBy7jJI8Lf4VHwWfZZfpXtYSLy85pkm9GaYVYMfw5BC1A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #1a2332;
+            --secondary-blue: #2a3644;
+            --accent-gold: #f59e0b;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background: var(--light);
+        }
+
+        /* Header Wrapper */
+        .header-wrapper {
+            background: var(--primary-blue);
+            padding: 1rem 0;
+        }
+
+        .header {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .header h5 {
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .header .badges {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .badge-item {
+            background: var(--secondary-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .badge-item:hover {
+            background: var(--accent-gold);
+            color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .container-fluid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo-placeholder {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-blue);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 1.5rem;
+        }
+
+        .navbar-brand .text h5 {
+            color: var(--primary-blue);
+            font-weight: 800;
+            font-size: 1.25rem;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-brand .text p {
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .navbar-toggler {
+            border: none;
+            background: none;
+            cursor: pointer;
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .navbar-toggler span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-blue);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            margin: 0;
+        }
+
+        .nav-link {
+            color: var(--dark);
+            font-weight: 500;
+            padding: 0.5rem 1.25rem;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle::after {
+            content: ' ▼';
+            font-size: 0.7rem;
+            margin-left: 0.3rem;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 0.5rem;
+            min-width: 200px;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-item {
+            color: var(--dark);
+            text-decoration: none;
+            display: block;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        /* Blue Section */
+        .blue-section {
+            background: var(--primary-blue);
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .text-kontak {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .text-kontak p {
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .text-silahkan h4 {
+            color: white;
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 0.25rem 0;
+        }
+
+        /* Form Kontak */
+        .form-kontak {
+            max-width: 1200px;
+            margin: -3rem auto 4rem;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .form-kontak .container {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-kontak h5 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .form-kontak h5::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 40px;
+            background: var(--accent-gold);
+            border-radius: 3px;
+        }
+
+        .input-message {
+            margin-top: 2rem;
+        }
+
+        .input-form {
+            margin-bottom: 1.75rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .input-form input,
+        .input-form textarea {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--light);
+        }
+
+        .input-form input:focus,
+        .input-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(26, 35, 50, 0.1);
+        }
+
+        .input-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 35, 50, 0.3);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--primary-blue);
+            padding: 3rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .kontak-list {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .kontak-list a {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            color: white;
+            text-decoration: none;
+            padding: 1.5rem;
+            background: var(--secondary-blue);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .kontak-list a:hover {
+            background: var(--accent-gold);
+            color: var(--primary-blue);
+            transform: translateY(-5px);
+        }
+
+        .kontak-list i {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .kontak-list a:hover i {
+            color: var(--primary-blue);
+        }
+
+        .kontak-list span {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Maps */
+        .maps {
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .maps iframe {
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        footer .top {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo-item {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary-blue);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-align: center;
+            padding: 0.5rem;
+        }
+
+        .img-footer p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-top: 1rem;
+        }
+
+        footer .link p,
+        footer .sosmed p {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+        }
+
+        footer .link a {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin-bottom: 0.75rem;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        footer .link a:hover {
+            color: var(--accent-gold);
+            padding-left: 0.5rem;
+        }
+
+        .sosmed-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            margin-bottom: 0.75rem;
+        }
+
+        .sosmed a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .sosmed-content:hover {
+            background: var(--secondary-blue);
+        }
+
+        .sosmed-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .sosmed-content p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        footer .bottom {
+            background: var(--secondary-blue);
+            padding: 1.5rem 2rem;
+            text-align: center;
+        }
+
+        footer .bottom span {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .header .badges {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .navbar-toggler {
+                display: flex;
+            }
+
+            .navbar-nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                margin-top: 1rem;
+            }
+
+            .navbar-nav.show {
+                display: flex;
+            }
+
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                margin-top: 0.5rem;
+            }
+
+            .text-silahkan h4 {
+                font-size: 2rem;
+            }
+
+            .form-kontak .container {
+                padding: 2rem 1.5rem;
+            }
+
+            footer .top {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .kontak-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header-wrapper">
+        <div class="header">
+            <h5>Selamat Datang di Website SMKN 11 Bandung</h5>
+            <div class="badges">
+                <div class="badge-item">Kelulusan</div>
+                <div class="badge-item">LSP</div>
+                <div class="badge-item">Tenaga Kerja</div>
+                <div class="badge-item">Arurang Mall</div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="https://smkn11bdg.sch.id">
+                <div class="logo-placeholder">11</div>
+                <div class="text">
+                    <h5>SMKN 11 BANDUNG</h5>
+                    <p>Pasti Bisa</p>
+                </div>
+            </a>
+            <button class="navbar-toggler" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="navbar-nav" id="navbarMenu">
+                <li class="nav-item">
+                    <a class="nav-link" href="https://smkn11bdg.sch.id">Beranda</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#">Tentang Kami</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="https://smkn11bdg.sch.id/profile">Profil</a></li>
+                        <li><a class="dropdown-item" href="https://smkn11bdg.sch.id/guru">Guru dan Tenaga
+                                Kependidikan</a></li>
+                        <li><a class="dropdown-item" href="https://smkn11bdg.sch.id/strukturorganisasi">Struktur
+                                Organisasi</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#">Pojok Siswa</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#prestasi">Prestasi</a></li>
+                        <li><a class="dropdown-item" href="#">Ekstrakurikuler</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/kontak">Kontak Kami</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="blue-section">
+        <div class="text-kontak">
+            <p>Contact Us</p>
+            <div class="text-silahkan">
+                <h4>Silakan</h4>
+                <h4>Hubungi Kami</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-kontak">
+        <div class="container">
+            <h5>Kirimkan Pesan</h5>
+            <div class="input-message">
+                <form id="contactForm">
+                    <div class="input-form">
+                        <label for="name" class="form-label">Nama:</label>
+                        <input type="text" id="name" placeholder="Masukkan nama lengkap Anda" required>
+                    </div>
+                    <div class="input-form">
+                        <label for="email" class="form-label">Email:</label>
+                        <input type="email" id="email" placeholder="nama@example.com" required>
+                    </div>
+                    <div class="input-form">
+                        <label for="subject" class="form-label">Subject:</label>
+                        <input type="text" id="subject" placeholder="Perihal pesan Anda" required>
+                    </div>
+                    <div class="input-form">
+                        <label for="message" class="form-label">Message:</label>
+                        <textarea id="message" placeholder="Masukkan pesan Anda..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Kirim Pesan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-section">
+        <div class="kontak-list">
+            <a href="https://goo.gl/maps/your-location" target="_blank">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Jln Budhi Cilember, Kota Bandung</span>
+            </a>
+            <a href="mailto:contact@smkn11bdg.sch.id">
+                <i class="fa-solid fa-envelope"></i>
+                <span>contact@smkn11bdg.sch.id</span>
+            </a>
+            <a href="tel:0226652442">
+                <i class="fa-solid fa-phone"></i>
+                <span>022-6652442</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="maps">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.0028986438397!2d107.55660431472039!3d-6.890254895021118!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e6bd6aaaaaab%3A0xf843088e2b5bf838!2sSMKN%2011%20Bandung!5e0!3m2!1sid!2sid!4v1659450643709!5m2!1sid!2sid"
+            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <footer>
+        <div class="top">
+            <div class="img-footer">
+                <div class="footer-logo">
+                    <div class="footer-logo-item">SMKN 11</div>
+                    <div class="footer-logo-item">JABAR</div>
+                    <div class="footer-logo-item">TUT WURI</div>
+                </div>
+                <p>SMK Negeri 11 Bandung merupakan salah satu Lembaga Pendidikan Menengah Kejuruan di Kota Bandung, Jawa
+                    Barat</p>
+            </div>
+            <div class="link">
+                <p>SISTEM INFORMASI</p>
+                <a href="#"> > Learning Management System</a>
+                <a href="#"> > Wifi Edukasi</a>
+                <a href="#"> > Sistem Kelulusan</a>
+                <a href="#"> > LSP SMKN 11 Bandung</a>
+                <a href="#"> > SipEdun</a>
+            </div>
+            <div class="sosmed">
+                <p>Sosial Media</p>
+                <a href="#">
+                    <div class="sosmed-content">
+                        <div class="sosmed-icon">📘</div>
+                        <p>Wargi Sebelas</p>
+                    </div>
+                </a>
+                <a href="#">
+                    <div class="sosmed-content">
+                        <div class="sosmed-icon">📸</div>
+                        <p>@info.smkn11bandung</p>
+                    </div>
+                </a>
+                <a href="#">
+                    <div class="sosmed-content">
+                        <div class="sosmed-icon">▶️</div>
+                        <p>SMKN 11 BANDUNG</p>
+                    </div>
+                </a>
+                <a href="#">
+                    <div class="sosmed-content">
+                        <div class="sosmed-icon">🎵</div>
+                        <p>smkn11bdg</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="bottom">
+            <span>Copyright © 2026, Tim ICT SMKN 11 Bandung</span>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handler
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            alert(`Terima kasih ${name}!\n\nPesan Anda telah kami terima:\n\nSubjek: ${subject}\nEmail: ${email}\n\nKami akan segera merespons pesan Anda.`);
+
+            this.reset();
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('navbarMenu');
+            menu.classList.toggle('show');
+        }
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.input-form, .kontak-list a').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
